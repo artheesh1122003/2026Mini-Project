@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Namma TVM Holidays</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff5722;
+            --primary-hover: #e64a19;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --transition: all 0.3s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; position: relative; }
+        
+        .bg-elements { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
+        .circle { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3; }
+        .circle-1 { width: 400px; height: 400px; background: var(--primary); top: -100px; left: -100px; }
+        .circle-2 { width: 300px; height: 300px; background: #00acc1; bottom: -50px; right: -50px; }
+        
+        .login-container { background: var(--card-bg); padding: 40px; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); width: 100%; max-width: 400px; z-index: 1; border: 1px solid var(--border); position: relative; }
+        
+        .logo-section { text-align: center; margin-bottom: 30px; }
+        .logo-section i { font-size: 3rem; color: var(--primary); margin-bottom: 10px; }
+        .logo-section h2 { font-size: 1.5rem; font-weight: 600; }
+        .logo-section p { color: var(--text-muted); font-size: 0.9rem; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; color: var(--text-muted); }
+        .input-group { position: relative; }
+        .input-group i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .form-control { width: 100%; padding: 12px 15px 12px 45px; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-family: 'Poppins'; outline: none; transition: var(--transition); }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2); }
+        
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-family: 'Poppins'; font-weight: 600; font-size: 1rem; transition: var(--transition); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), #ff8a65); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4); }
+        
+        .form-footer { margin-top: 20px; text-align: center; font-size: 0.9rem; }
+        .form-footer a { color: var(--primary); text-decoration: none; transition: var(--transition); }
+        .form-footer a:hover { text-decoration: underline; }
+        
+        .back-home { display: block; text-align: center; margin-top: 20px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+        .back-home:hover { color: white; }
+
+        .form-section { display: none; opacity: 0; transition: opacity 0.3s ease; }
+        .form-section.active { display: block; opacity: 1; }
+        
+        .error-msg { color: #ef4444; font-size: 0.85rem; margin-top: 5px; text-align: center; display: none; }
+        .success-msg { color: #10b981; font-size: 0.85rem; margin-top: 5px; text-align: center; display: none; }
+    </style>
+</head>
+<body>
+    <div class="bg-elements">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <div class="login-container">
+        <!-- Login Form -->
+        <div id="login-form-section" class="form-section active">
+            <div class="logo-section">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <h2>Admin Login</h2>
+                <p>Enter your credentials to access the dashboard</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="login-username" class="form-control" placeholder="Enter User ID" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter Password" required>
+                    </div>
+                </div>
+                <div id="login-error" class="error-msg">Invalid credentials.</div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Login</button>
+            </form>
+            <div class="form-footer">
+                <a href="#" id="show-forgot-btn">Forgot Password?</a>
+            </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgot-form-section" class="form-section">
+            <div class="logo-section">
+                <i class="fa-solid fa-key"></i>
+                <h2>Reset Password</h2>
+                <p>Verify your User ID to continue</p>
+            </div>
+            <form id="forgot-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="forgot-username" class="form-control" placeholder="Enter User ID" required>
+                    </div>
+                </div>
+                <div id="forgot-error" class="error-msg">User ID not found.</div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Send OTP</button>
+            </form>
+            <div class="form-footer">
+                <a href="#" id="show-login-btn">Back to Login</a>
+            </div>
+        </div>
+
+        <!-- OTP Verification Form -->
+        <div id="otp-form-section" class="form-section">
+            <div class="logo-section">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>Verification</h2>
+                <p>Enter the 4-digit OTP sent to your email.</p>
+                <small style="color:var(--text-muted);">(Hint: Use 1234 for real-time demo)</small>
+            </div>
+            <form id="otp-form">
+                <div class="form-group">
+                    <div class="input-group">
+                        <i class="fa-solid fa-hashtag"></i>
+                        <input type="text" id="otp-input" class="form-control" placeholder="Enter OTP" maxlength="4" required>
+                    </div>
+                </div>
+                <div id="otp-error" class="error-msg">Invalid OTP.</div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Verify OTP</button>
+            </form>
+        </div>
+
+        <!-- New Password Form -->
+        <div id="new-pwd-form-section" class="form-section">
+            <div class="logo-section">
+                <i class="fa-solid fa-lock"></i>
+                <h2>New Password</h2>
+                <p>Create a strong new password</p>
+            </div>
+            <form id="new-pwd-form">
+                <div class="form-group">
+                    <label>New Password</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="new-password" class="form-control" placeholder="Enter new password" required>
+                    </div>
+                </div>
+                <div id="pwd-success" class="success-msg">Password updated! Redirecting...</div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Update Password</button>
+            </form>
+        </div>
+
+        <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to Website</a>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

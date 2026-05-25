@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Move | SwiftMove</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">Swift<span>Move</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="track.html" class="active">Track</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section-padding reveal" style="padding-top: 8rem; min-height: 80vh;">
+            <h1 class="section-title">Track Your Move</h1>
+            <p class="section-subtitle">Real-time visibility into your relocation</p>
+            
+            <div class="tracking-box reveal delay-1">
+                <div class="tracking-header">
+                    <span class="trust-icon" style="font-size:2rem;">📍</span>
+                    <div>
+                        <h3 style="margin-bottom:0.3rem;">Live Tracking</h3>
+                        <p style="color:var(--text-muted); margin:0; font-size:0.9rem;">Enter your Tracking ID to see status updates</p>
+                    </div>
+                </div>
+                <form id="trackingForm">
+                    <div class="form-group">
+                        <label for="trackingId">Tracking ID</label>
+                        <input type="text" id="trackingId" class="form-control" placeholder="e.g. TRK-987654" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Track Truck</button>
+                </form>
+
+                <div id="trackingStatus" class="tracking-status">
+                    <h4 style="margin-bottom: 1.5rem; text-align: center;">Status for: <span style="color: var(--primary-light);">TRK-987654</span></h4>
+                    
+                    <div class="status-step completed">
+                        <div class="status-icon">✓</div>
+                        <div><strong>Order Confirmed</strong><p style="font-size:0.85rem;margin:0;">Today, 8:00 AM</p></div>
+                    </div>
+                    <div class="status-step completed">
+                        <div class="status-icon">✓</div>
+                        <div><strong>Truck Dispatched</strong><p style="font-size:0.85rem;margin:0;">Today, 9:30 AM</p></div>
+                    </div>
+                    <div class="status-step active">
+                        <div class="status-icon">●</div>
+                        <div><strong>In Transit</strong><p style="font-size:0.85rem;margin:0;">Heading to destination — ETA 2:30 PM</p></div>
+                    </div>
+                    <div class="status-step">
+                        <div class="status-icon"></div>
+                        <div><strong>Arrived</strong><p style="font-size:0.85rem;margin:0;">Pending</p></div>
+                    </div>
+                    
+                    <div class="tracking-details">
+                        <div class="tracking-detail-item">
+                            <span>Driver</span><strong>Michael T.</strong>
+                        </div>
+                        <div class="tracking-detail-item">
+                            <span>Vehicle</span><strong>Box Truck #12</strong>
+                        </div>
+                        <div class="tracking-detail-item">
+                            <span>Distance</span><strong>34 miles</strong>
+                        </div>
+                        <div class="tracking-detail-item">
+                            <span>ETA</span><strong>2:30 PM</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tracking Tips -->
+            <div class="tracking-tips reveal delay-2">
+                <h3 style="text-align:center;margin-bottom:2rem;">Tracking Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <span class="tip-number">01</span>
+                        <h4>Find Your ID</h4>
+                        <p>Your Tracking ID was emailed to you after booking. Check your inbox or confirmation SMS.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-number">02</span>
+                        <h4>Live Updates</h4>
+                        <p>Status updates every 5 minutes. Refresh the page or wait for automatic updates.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-number">03</span>
+                        <h4>Need Help?</h4>
+                        <p>Can't find your ID? Call us at <strong>+1 (555) 123-4567</strong> and we'll locate your shipment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="reveal">
+        <div class="footer-content">
+            <div class="footer-brand"><div class="logo">Swift<span>Move</span></div><p>Relocating families with care since 2014.</p></div>
+            <div class="footer-links"><h4>Quick Links</h4><nav class="footer-nav-col"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="track.html">Track</a><a href="contact.html">Contact</a></nav></div>
+            <div class="footer-contact"><h4>Contact</h4><p>+1 (555) 123-4567</p><p>hello@swiftmove.example.com</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 SwiftMove. All rights reserved.</p><nav class="footer-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="track.html">Track</a><a href="contact.html">Contact</a></nav></div>
+    </footer>
+</body>
+</html>

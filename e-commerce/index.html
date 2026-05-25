@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=0.85">
+    <title>NexTech - Futuristic Gadgets</title>
+    <meta name="description" content="Shop the latest futuristic gadgets and smart devices at NexTech. Experience the future today.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-microchip"></i> NexTech
+        </div>
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <a href="#" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="wishlist.html" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></a>
+            <div id="user-menu" style="display:inline-flex; align-items:center; gap: 1.5rem;"></div>
+            <a href="#" aria-label="Shopping Cart" id="cart-icon" class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <i class="fa-solid fa-xmark close-cart" id="close-cart"></i>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be injected here via JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="total-price">$0.00</span>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">Checkout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <img src="C:\Users\Arthe\.gemini\antigravity\brain\d5dc7c43-ad1f-4fe5-a004-0ee165c0ed8c\hero_bg_1776100837865.png" alt="Futuristic workspace background">
+        </div>
+        <div class="hero-content">
+            <span class="badge">New Arrivals</span>
+            <h1>Embrace The Future<br>Of Technology</h1>
+            <p>Discover our curated collection of next-generation smart devices designed to elevate your everyday life.</p>
+            <div class="hero-btns">
+                <a href="#shop" class="btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#about" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="service-card">
+            <i class="fa-solid fa-truck-fast"></i>
+            <div>
+                <h3>Free Shipping</h3>
+                <p>On orders over $150</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <h3>Secure Payment</h3>
+                <p>100% secure checkout</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+                <h3>24/7 Support</h3>
+                <p>Dedicated customer help</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-rotate-left"></i>
+            <div>
+                <h3>Easy Returns</h3>
+                <p>30-day return policy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="shop" class="products">
+        <div class="section-title">
+            <h2>Trending Gadgets</h2>
+            <p>Explore our most popular high-tech gear</p>
+        </div>
+        
+        <div class="products-grid" id="products-grid">
+            <!-- Dynamic Injection of Products -->
+        </div>
+    </section>
+
+    <!-- Featured Banner -->
+    <section class="featured-banner">
+        <div class="banner-content">
+            <h2>Next-Gen AR Glasses</h2>
+            <p>Immerse yourself in a mixed reality experience like never before. Crystal clear display, seamless integration.</p>
+            <button class="btn-primary">Pre-order Now</button>
+        </div>
+        <div class="banner-img">
+             <img src="C:\Users\Arthe\.gemini\antigravity\brain\d5dc7c43-ad1f-4fe5-a004-0ee165c0ed8c\product_4_1776100903048.png" alt="AR Glasses">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">
+                     <i class="fa-solid fa-microchip"></i> NexTech
+                </div>
+                <p>Pioneering the future of personal technology. We bring tomorrow's gadgets to your hands today.</p>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#shop">Shop</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h3>Categories</h3>
+                <a href="#">Wearables</a>
+                <a href="#">Audio</a>
+                <a href="#">Smart Home</a>
+                <a href="#">Accessories</a>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe for updates and exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NexTech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="store.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

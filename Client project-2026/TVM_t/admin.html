@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Namma TVM Holidays</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff5722;
+            --secondary: #00acc1;
+            --bg: #f4f6f8;
+            --card-bg: #ffffff;
+            --text: #333;
+            --border: #e0e0e0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); display: flex; }
+        
+        /* Sidebar */
+        .sidebar { width: 250px; background: #0f172a; color: white; min-height: 100vh; padding: 20px; position: fixed; }
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 30px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .sidebar nav ul { list-style: none; }
+        .sidebar nav ul li { margin-bottom: 10px; }
+        .sidebar nav ul li a { color: #cbd5e1; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 5px; transition: 0.3s; }
+        .sidebar nav ul li a:hover, .sidebar nav ul li a.active { background: var(--primary); color: white; }
+        
+        /* Main Content */
+        .main-content { margin-left: 250px; padding: 30px; width: calc(100% - 250px); }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header h1 { font-size: 1.8rem; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-family: 'Poppins'; font-weight: 500; transition: 0.3s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #e64a19; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-danger { background: #ef4444; color: white; padding: 5px 10px; font-size: 0.9rem; }
+        
+        /* Cards */
+        .card { background: var(--card-bg); border-radius: 8px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .card-header h3 { font-size: 1.2rem; }
+        
+        /* Forms */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 5px; font-family: 'Poppins'; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        /* Lists */
+        .item-list { display: flex; flex-direction: column; gap: 15px; }
+        .list-item { border: 1px solid var(--border); border-radius: 5px; padding: 15px; background: #f9fafb; position: relative; }
+        .list-item-actions { position: absolute; top: 15px; right: 15px; }
+        
+        /* Toast */
+        #toast { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white; padding: 15px 25px; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(100px); opacity: 0; transition: 0.3s; z-index: 1000; }
+        #toast.show { transform: translateY(0); opacity: 1; }
+        
+        section { display: none; }
+        section.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2><i class="fa-solid fa-gear"></i> TVM Admin</h2>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#stats" class="active"><i class="fa-solid fa-chart-bar"></i> Statistics</a></li>
+                <li><a href="#packages"><i class="fa-solid fa-route"></i> Tour Packages</a></li>
+                <li><a href="#testimonials"><i class="fa-solid fa-comments"></i> Testimonials</a></li>
+                <li style="margin-top: 50px;"><a href="index.html" target="_blank"><i class="fa-solid fa-eye"></i> View Site</a></li>
+                <li style="margin-top: 10px;"><a href="#" id="logout-btn" style="color: #ef4444;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <h1 id="page-title">Statistics Settings</h1>
+            <button class="btn btn-success" id="save-all-btn"><i class="fa-solid fa-save"></i> Save All Changes</button>
+        </div>
+
+        <!-- Stats Section -->
+        <section id="stats" class="active">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Website Statistics</h3>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Happy Travelers</label>
+                        <input type="number" id="stat-travelers" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Tour Packages</label>
+                        <input type="number" id="stat-packages" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Destinations</label>
+                        <input type="number" id="stat-destinations" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Years Experience</label>
+                        <input type="number" id="stat-years" class="form-control">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Manage Tour Packages</h3>
+                    <button class="btn btn-primary" id="add-package-btn"><i class="fa-solid fa-plus"></i> Add Package</button>
+                </div>
+                <div class="item-list" id="packages-list">
+                    <!-- Packages injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Manage Testimonials</h3>
+                    <button class="btn btn-primary" id="add-testimonial-btn"><i class="fa-solid fa-plus"></i> Add Testimonial</button>
+                </div>
+                <div class="item-list" id="testimonials-list">
+                    <!-- Testimonials injected here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast">Changes saved successfully!</div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

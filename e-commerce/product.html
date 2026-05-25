@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=0.85">
+    <title>NexTech - Product Overview</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar scrolled">
+        <a href="index.html" class="logo"><i class="fa-solid fa-microchip"></i> NexTech</a>
+        <div class="nav-icons">
+            <div id="user-menu" style="display:inline-flex; align-items:center; gap: 1.5rem;"></div>
+            <a href="#" aria-label="Shopping Cart" id="cart-icon" class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Cart Overlay Partial -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header"><h2>Your Cart</h2><i class="fa-solid fa-xmark close-cart" id="close-cart"></i></div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total"><span>Total:</span><span id="total-price">$0.00</span></div>
+                <button class="btn-checkout" onclick="checkout()">Checkout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-container">
+        <div id="single-product-wrapper"> <!-- Injected by JS --> </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Get product ID from URL query parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        const product = store.getProducts().find(p => p.id === productId);
+
+        const wrapper = document.getElementById('single-product-wrapper');
+
+        if(!product) {
+            wrapper.innerHTML = `<div style="text-align:center; padding: 5rem;"><h2>Product Not Found</h2><a href="index.html" class="btn-primary" style="margin-top:2rem;">Return to Shop</a></div>`;
+        } else {
+            const wishlist = store.getWishlist();
+            const isLiked = wishlist.includes(product.id);
+            const heartClass = isLiked ? 'fa-solid' : 'fa-regular';
+            const btnClass = isLiked ? 'liked' : '';
+            
+            wrapper.innerHTML = `
+                <div class="single-product-container">
+                    <div class="single-product-img">
+                        <img src="${product.image}" alt="${product.title}">
+                    </div>
+                    <div class="single-product-details">
+                        <span class="badge" style="margin-bottom:0.5rem; background:var(--surface-light); border:none; padding:0.3rem 0.8rem; color:var(--text-muted);">${product.category}</span>
+                        <h1>${product.title}</h1>
+                        <div class="single-product-price">
+                            $${parseFloat(product.price).toFixed(2)}
+                            ${product.oldPrice ? `<span class="old-price" style="font-size:1.2rem;">$${parseFloat(product.oldPrice).toFixed(2)}</span>` : ''}
+                        </div>
+                        <p style="color:var(--text-muted); font-size:1.1rem; margin-bottom: 2rem;">
+                            Experience unparalleled precision and quality. Crafted with state-of-the-art materials and the absolute latest in intelligent technology, this device brings the future into your hands today. Discover seamless connectivity and brilliant performance.
+                        </p>
+                        
+                        <div class="qty-selector">
+                            <button onclick="changeLocalQty(-1)">-</button>
+                            <input type="number" id="detail-qty" value="1" min="1" max="10" readonly>
+                            <button onclick="changeLocalQty(1)">+</button>
+                        </div>
+                        
+                        <div style="display:flex; gap: 1rem;">
+                            <button class="btn-primary" style="flex: 2; padding: 1.2rem; font-size:1.1rem;" onclick="addDetailToCart()">
+                                <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="action-btn ${btnClass}" style="flex:0.5; height: auto; border-radius: var(--radius-sm);" onclick="toggleDetailWishlist(event)">
+                                <i class="${heartClass} fa-heart" id="detail-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let currentQty = 1;
+        function changeLocalQty(delta) {
+            let newVal = currentQty + delta;
+            if(newVal >= 1 && newVal <= 10) {
+                currentQty = newVal;
+                document.getElementById('detail-qty').value = currentQty;
+            }
+        }
+
+        function addDetailToCart() {
+            addToCart(product.id, currentQty);
+        }
+
+        function toggleDetailWishlist(event) {
+            toggleWishlist(product.id, event);
+            // manually update local button UI since we don't re-render here
+            setTimeout(() => {
+                const w = store.getWishlist();
+                const btn = event.currentTarget;
+                const icon = document.getElementById('detail-heart');
+                if(w.includes(product.id)) {
+                    btn.classList.add('liked');
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid');
+                } else {
+                    btn.classList.remove('liked');
+                    icon.classList.remove('fa-solid');
+                    icon.classList.add('fa-regular');
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>

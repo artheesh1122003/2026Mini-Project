@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | SwiftMove</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">Swift<span>Move</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="track.html">Track</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <main class="section-padding reveal" style="padding-top: 8rem;">
+        <h1 class="section-title">Get in Touch</h1>
+        <p class="section-subtitle">We're here to help plan your perfect move</p>
+        
+        <!-- Contact Methods -->
+        <div class="contact-methods reveal delay-1">
+            <div class="contact-method">
+                <div class="contact-icon">📞</div>
+                <h4>Call Us</h4>
+                <p>+1 (555) 123-4567</p>
+                <span>Mon–Sat, 7AM–8PM</span>
+            </div>
+            <div class="contact-method">
+                <div class="contact-icon">✉️</div>
+                <h4>Email Us</h4>
+                <p>hello@swiftmove.example.com</p>
+                <span>Response within 2 hours</span>
+            </div>
+            <div class="contact-method">
+                <div class="contact-icon">📍</div>
+                <h4>Visit Us</h4>
+                <p>123 Moving Ave, Suite 100</p>
+                <span>Metropolis, NY 10001</span>
+            </div>
+        </div>
+
+        <!-- Form & Info Grid -->
+        <div class="info-grid reveal delay-1" style="max-width: 1000px; margin: 3rem auto 0;">
+            <div class="info-card" style="background: var(--primary); color: white; border: none;">
+                <h4 style="color: white; border-bottom-color: rgba(255,255,255,0.2);">Why Contact Us?</h4>
+                <div class="contact-reasons">
+                    <div class="reason-item">
+                        <span class="reason-icon">📋</span>
+                        <div><strong>Free Consultation</strong><p style="color:#bfdbfe;margin:0;">Get expert advice on planning your move.</p></div>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-icon">💰</span>
+                        <div><strong>Custom Quotes</strong><p style="color:#bfdbfe;margin:0;">Receive a tailored estimate for your needs.</p></div>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-icon">📅</span>
+                        <div><strong>Schedule a Move</strong><p style="color:#bfdbfe;margin:0;">Book your preferred date and time slot.</p></div>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-icon">❓</span>
+                        <div><strong>General Inquiries</strong><p style="color:#bfdbfe;margin:0;">Any questions — we're happy to help.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4 style="color: var(--primary);">Send a Message</h4>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required placeholder="jane@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone (Optional)</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" class="form-control">
+                            <option value="quote">Request a Quote</option>
+                            <option value="booking">Book a Move</option>
+                            <option value="support">Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" required placeholder="Tell us about your move..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="reveal">
+        <div class="footer-content">
+            <div class="footer-brand"><div class="logo">Swift<span>Move</span></div><p>Relocating families with care since 2014.</p></div>
+            <div class="footer-links"><h4>Quick Links</h4><nav class="footer-nav-col"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="track.html">Track</a><a href="contact.html">Contact</a></nav></div>
+            <div class="footer-contact"><h4>Contact</h4><p>+1 (555) 123-4567</p><p>hello@swiftmove.example.com</p></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 SwiftMove. All rights reserved.</p><nav class="footer-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="track.html">Track</a><a href="contact.html">Contact</a></nav></div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.textContent = '✓ Message Sent!';
+            btn.style.background = '#10b981';
+            this.reset();
+            setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; }, 3000);
+        });
+    </script>
+</body>
+</html>

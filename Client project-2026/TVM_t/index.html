@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=0.6">
+    <title>Namma TVM Holidays | Explore Tamil Nadu</title>
+    <meta name="description"
+        content="Explore Tamil Nadu like never before with Namma TVM Holidays. Discover divine temples, serene beaches, and lush hill stations with our curated travel packages.">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-map-location-dot"></i> Namma TVM Holidays
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+                <div class="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                <div class="hero-badge"><i class="fa-solid fa-star"></i> RATED #1 TRAVEL AGENCY 2025 @TN25</div>
+                <h1>EXPLORE<br>Namma<br>TVM<br>Holidays</h1>
+                <p>Experience the divine temples, serene beaches, and lush hill stations of South India's cultural
+                    capital. We handle all the heavy lifting with a modern, stress-free approach, so you can focus on
+                    making unforgettable memories.</p>
+                <div class="hero-buttons">
+                    <a href="#packages" class="btn btn-primary-dark">EXPLORE OUR PACKAGES</a>
+                    <a href="#contact" class="btn btn-outline-dark">CONTACT US</a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000">
+                <div class="image-wrapper">
+                    <img src="images/1.jpeg" alt="TVM Holidays">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3 class="stat-number" data-target="15000" id="stat-val-travelers">0</h3>
+                    <p>Happy Travelers</p>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon"><i class="fa-solid fa-route"></i></div>
+                    <h3 class="stat-number" data-target="250" id="stat-val-packages">0</h3>
+                    <p>Tour Packages</p>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon"><i class="fa-solid fa-map-pin"></i></div>
+                    <h3 class="stat-number" data-target="85" id="stat-val-destinations">0</h3>
+                    <p>Destinations</p>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3 class="stat-number" data-target="12" id="stat-val-years">0</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations (Slider) -->
+    <section id="destinations" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">TOP PICKS</span>
+                <h2 class="section-title">Popular Destinations</h2>
+                <p class="section-subtitle">Handpicked locations that showcase the best of Tamil Nadu's rich heritage
+                    and natural beauty.</p>
+            </div>
+            <div class="slider-container" data-aos="fade-up" data-aos-delay="200">
+                <button class="slider-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="destinations-slider">
+                    <!-- Cards -->
+                    <div class="dest-card">
+                        <div class="card-img">
+                            <img src="images/ooty.png" alt="Ooty">
+                            <div class="overlay">
+                                <h3>Ooty</h3>
+                                <p>Queen of Hill Stations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dest-card">
+                        <div class="card-img">
+                            <img src="images/kodaikanal.png" alt="Kodaikanal">
+                            <div class="overlay">
+                                <h3>Kodaikanal</h3>
+                                <p>Princess of Hill Stations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dest-card">
+                        <div class="card-img">
+                            <img src="images/chennai.png" alt="Chennai">
+                            <div class="overlay">
+                                <h3>Chennai</h3>
+                                <p>The Detroit of India</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dest-card">
+                        <div class="card-img">
+                            <img src="images/rameswaram.png" alt="Rameswaram">
+                            <div class="overlay">
+                                <h3>Rameswaram</h3>
+                                <p>The Sacred Island</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dest-card">
+                        <div class="card-img">
+                            <img src="images/tiruvannamalai.png" alt="Tiruvannamalai">
+                            <div class="overlay">
+                                <h3>Tiruvannamalai</h3>
+                                <p>The Spiritual Hub</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Packages -->
+    <section id="packages" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">BEST DEALS</span>
+                <h2 class="section-title">Tour Packages</h2>
+                <p class="section-subtitle">Carefully curated packages designed to give you the most authentic Tamil
+                    Nadu experience.</p>
+            </div>
+            <div class="grid layout-3" id="packages-container">
+                <!-- Package 1 -->
+                <div class="package-card glass" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pkg-header">
+                        <h3>Temple Run</h3>
+                        <span class="price">₹12,999</span>
+                    </div>
+                    <div class="pkg-body">
+                        <p class="duration"><i class="fa-regular fa-clock"></i> 5 Days / 4 Nights</p>
+                        <ul class="features">
+                            <li><i class="fa-solid fa-check"></i> Madurai Meenakshi Temple</li>
+                            <li><i class="fa-solid fa-check"></i> Rameswaram Darshan</li>
+                            <li><i class="fa-solid fa-check"></i> Kanyakumari Sunset</li>
+                            <li><i class="fa-solid fa-check"></i> 3-Star Hotels & Breakfast</li>
+                        </ul>
+                        <button class="btn btn-outline w-100">Book Now</button>
+                    </div>
+                </div>
+                <!-- Package 2 -->
+                <div class="package-card glass" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pkg-header popular">
+                        <div class="badge">Most Popular</div>
+                        <h3>Hills Retreat</h3>
+                        <span class="price">₹15,499</span>
+                    </div>
+                    <div class="pkg-body">
+                        <p class="duration"><i class="fa-regular fa-clock"></i> 6 Days / 5 Nights</p>
+                        <ul class="features">
+                            <li><i class="fa-solid fa-check"></i> Ooty Lake & Botanical Garden</li>
+                            <li><i class="fa-solid fa-check"></i> Coonoor Toy Train</li>
+                            <li><i class="fa-solid fa-check"></i> Kodaikanal Pine Forest</li>
+                            <li><i class="fa-solid fa-check"></i> 4-Star Hotels & All Meals</li>
+                        </ul>
+                        <button class="btn btn-primary w-100">Book Now</button>
+                    </div>
+                </div>
+                <!-- Package 3 -->
+                <div class="package-card glass" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pkg-header">
+                        <h3>Coastal Paradise</h3>
+                        <span class="price">₹9,999</span>
+                    </div>
+                    <div class="pkg-body">
+                        <p class="duration"><i class="fa-regular fa-clock"></i> 3 Days / 2 Nights</p>
+                        <ul class="features">
+                            <li><i class="fa-solid fa-check"></i> Chennai Marina Beach</li>
+                            <li><i class="fa-solid fa-check"></i> Mahabalipuram Monuments</li>
+                            <li><i class="fa-solid fa-check"></i> Pondicherry French Colony</li>
+                            <li><i class="fa-solid fa-check"></i> Resort Stay & Transport</li>
+                        </ul>
+                        <button class="btn btn-outline w-100">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">WHY US</span>
+                <h2 class="section-title">Why Choose Us</h2>
+                <p class="section-subtitle">We go above and beyond to make every trip memorable, safe, and hassle-free.
+                </p>
+            </div>
+            <div class="grid layout-4 text-center">
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-wrapper"><i class="fa-solid fa-tags"></i></div>
+                    <h4>Affordable Price</h4>
+                    <p>Best packages that fit your budget without compromising quality.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-wrapper"><i class="fa-solid fa-user-tie"></i></div>
+                    <h4>Best Guides</h4>
+                    <p>Experienced local guides to enhance your travel experience.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-wrapper"><i class="fa-solid fa-headset"></i></div>
+                    <h4>24/7 Support</h4>
+                    <p>We are always available to help you anywhere, anytime.</p>
+                </div>
+                <div class="feature-box" data-aos="fade-up" data-aos-delay="400">
+                    <div class="icon-wrapper"><i class="fa-solid fa-map"></i></div>
+                    <h4>Custom Trips</h4>
+                    <p>Tailor-made itineraries crafted specifically for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">MOMENTS</span>
+                <h2 class="section-title">Travel Gallery</h2>
+                <p class="section-subtitle">A glimpse of the breathtaking experiences awaiting you in Tamil Nadu.</p>
+            </div>
+            <div class="gallery-grid" data-aos="fade-up" data-aos-delay="200">
+                <div class="gallery-item gallery-tall">
+                    <img src="images/meenakshi.png" alt="Meenakshi Temple">
+                    <div class="gallery-overlay">
+                        <h4>Meenakshi Temple</h4>
+                        <p>Madurai</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/tea_plantation.png" alt="Tea Plantations">
+                    <div class="gallery-overlay">
+                        <h4>Tea Plantations</h4>
+                        <p>Munnar</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/kanyakumari.png" alt="Beach Sunset">
+                    <div class="gallery-overlay">
+                        <h4>Golden Sunset</h4>
+                        <p>Kanyakumari</p>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-wide">
+                    <img src="images/marina.png" alt="Marina Beach">
+                    <div class="gallery-overlay">
+                        <h4>Marina Beach</h4>
+                        <p>Chennai</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/pamban.png" alt="Rameswaram Bridge">
+                    <div class="gallery-overlay">
+                        <h4>Pamban Bridge</h4>
+                        <p>Rameswaram</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">REVIEWS</span>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">Real stories from real travelers who explored Tamil Nadu with us.</p>
+            </div>
+            <div class="grid layout-3" id="testimonials-container">
+                <div class="testimonial-card glass" data-aos="fade-up" data-aos-delay="100">
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"The Hills Retreat package was amazing! Everything from the hotels to the transport was perfectly
+                        arranged. Highly recommend Namma TVM Holidays!"</p>
+                    <div class="user">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
+                            alt="Priya Sharma">
+                        <div class="user-info">
+                            <h4>Priya Sharma</h4>
+                            <span>Bangalore, India</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass" data-aos="fade-up" data-aos-delay="200">
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p>"Great experience exploring the temples of Madurai and Rameswaram. The guide was knowledgeable
+                        and the trip was very smooth."</p>
+                    <div class="user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+                            alt="Rajesh Kumar">
+                        <div class="user-info">
+                            <h4>Rajesh Kumar</h4>
+                            <span>Delhi, India</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass" data-aos="fade-up" data-aos-delay="300">
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Our family vacation to Ooty was perfectly planned. The kids loved the toy train ride and the
+                        stay was luxurious. Will definitely book again!"</p>
+                    <div class="user">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80"
+                            alt="Anita Menon">
+                        <div class="user-info">
+                            <h4>Anita Menon</h4>
+                            <span>Mumbai, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box" data-aos="fade-up">
+                <div class="newsletter-content">
+                    <h2><i class="fa-solid fa-paper-plane"></i> Stay Updated</h2>
+                    <p>Subscribe to our newsletter and get exclusive deals, travel tips, and insider guides delivered to
+                        your inbox.</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">GET IN TOUCH</span>
+                <h2 class="section-title">Plan Your Trip</h2>
+                <p class="section-subtitle">Fill out the form below and our travel experts will craft the perfect
+                    itinerary for you.</p>
+            </div>
+            <div class="booking-container glass" data-aos="fade-up">
+                <div class="booking-content">
+                    <h2>Ready for your next adventure?</h2>
+                    <p>Fill out the form and our travel experts will get back to you within 24 hours.</p>
+                    <div class="booking-features">
+                        <div class="booking-feature">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>100% Secure Booking</span>
+                        </div>
+                        <div class="booking-feature">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <span>Free Cancellation</span>
+                        </div>
+                        <div class="booking-feature">
+                            <i class="fa-solid fa-percent"></i>
+                            <span>Best Price Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+                <form id="booking-form" class="booking-form">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="destination" required>
+                                <option value="" disabled selected>Select Destination</option>
+                                <option value="ooty">Ooty & Kodaikanal</option>
+                                <option value="chennai">Chennai & Mahabalipuram</option>
+                                <option value="madurai">Madurai & Rameswaram</option>
+                                <option value="custom">Custom Package</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+                    <p id="form-message" class="form-message"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fa-solid fa-map-location-dot"></i> Namma TVM Holidays</h3>
+                    <p>Your trusted travel partner for exploring the wonders of Tamil Nadu. We provide unforgettable
+                        experiences with premium service since 2014. <a href="login.html" aria-label="Admin Login" style="color: inherit; opacity: 0.5; margin-left: 5px; font-size: 0.9em; transition: 0.3s;"><i class="fa-solid fa-gear"></i></a></p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#packages">Tour Packages</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Popular Tours</h4>
+                    <ul>
+                        <li><a href="#">Ooty Hill Retreat</a></li>
+                        <li><a href="#">Temple Circuit</a></li>
+                        <li><a href="#">Coastal Paradise</a></li>
+                        <li><a href="#">Heritage Walk</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Anna Salai, Chennai, India</li>
+                        <li><i class="fa-solid fa-phone"></i> +91 80569 79223</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@nammatvmholidays.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 IFT infinite tech. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/918056979223" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top -->
+    <button id="scroll-top" aria-label="Scroll to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

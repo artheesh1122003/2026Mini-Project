@@ -1,0 +1,905 @@
+/* =========================================
+   Global Variables & Reset
+========================================= */
+:root {
+    /* Color Palette */
+    --bg-dark: #0f111a;
+    --card-bg: rgba(26, 29, 41, 0.65);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary: #ec4899;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --input-bg: rgba(15, 17, 26, 0.5);
+    --input-focus: rgba(99, 102, 241, 0.25);
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+
+    /* Effects */
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 1rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================
+   Background Animations
+========================================= */
+.app-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--primary);
+    top: -150px;
+    left: -150px;
+    animation-duration: 12s;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--secondary);
+    bottom: -100px;
+    right: -100px;
+    animation-duration: 9s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: #0ea5e9;
+    top: 50%;
+    left: 30%;
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(40px, 60px) scale(1.1);
+    }
+}
+
+/* =========================================
+   Container & Header
+========================================= */
+.container {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.app-header h1 span {
+    color: var(--primary);
+}
+
+.app-header h1 i {
+    color: var(--secondary);
+}
+
+/* =========================================
+   Invoice Wrapper (Glassmorphism)
+========================================= */
+.invoice-wrapper {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 3.5rem;
+    box-shadow: var(--glass-shadow);
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   Forms & Inputs
+========================================= */
+.editable-input {
+    background: transparent;
+    border: 1px dashed transparent;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    width: 100%;
+    outline: none;
+}
+
+.editable-input:hover,
+.editable-input:focus {
+    background: var(--input-bg);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--input-focus);
+}
+
+textarea.editable-input {
+    resize: none;
+    height: 4.5rem;
+}
+
+.section-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    gap: 3rem;
+}
+
+.company-details {
+    flex: 1;
+}
+
+.header-input {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+#company-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.invoice-meta {
+    min-width: 280px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 1.8rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.meta-row:last-child {
+    margin-bottom: 0;
+}
+
+.meta-row label {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.meta-row input {
+    width: 140px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.client-details {
+    margin-bottom: 3rem;
+    width: 50%;
+}
+
+.client-input {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   Table
+========================================= */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 1.5rem;
+}
+
+th {
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.col-qty,
+.col-price,
+.col-total {
+    text-align: right;
+}
+
+.col-action {
+    text-align: center;
+    width: 70px;
+}
+
+tbody tr {
+    transition: var(--transition);
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+td input {
+    margin: 0;
+}
+
+td.col-qty input {
+    width: 80px;
+    text-align: right;
+    float: right;
+}
+
+td.col-price input {
+    width: 120px;
+    text-align: right;
+    float: right;
+}
+
+td.col-total {
+    text-align: right;
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 1.05rem;
+}
+
+td.col-action {
+    text-align: center;
+}
+
+.delete-btn {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background: var(--danger);
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* =========================================
+   Buttons
+========================================= */
+button {
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 0.85rem 1.75rem;
+    font-size: 1.05rem;
+    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px -5px rgba(99, 102, 241, 0.7);
+}
+
+.primary-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   Summary Section
+========================================= */
+.summary-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 3rem;
+}
+
+.summary-wrapper {
+    width: 380px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.summary-row span:last-child {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.summary-row.tax-row {
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.1);
+    padding-bottom: 1.25rem;
+}
+
+.tax-input {
+    width: 60px;
+    display: inline-block;
+    padding: 0.2rem;
+    text-align: center;
+    font-weight: bold;
+    color: var(--secondary);
+}
+
+.grand-total {
+    margin-bottom: 0;
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.grand-total span:last-child {
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+/* =========================================
+   Responsive Design
+========================================= */
+@media (max-width: 800px) {
+    .invoice-wrapper {
+        padding: 1.5rem;
+    }
+
+    .invoice-header {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .client-details {
+        width: 100%;
+    }
+
+    .app-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    .header-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .summary-section {
+        justify-content: flex-start;
+    }
+
+    .summary-wrapper {
+        width: 100%;
+    }
+
+    /* Force table scroll horizontally instead of hiding columns */
+    .items-section {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    table {
+        min-width: 600px;
+        /* Forces table to require scrolling instead of squishing */
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+
+    .app-header h1 {
+        font-size: 1.8rem;
+    }
+
+    #company-name {
+        font-size: 1.5rem;
+    }
+
+    .meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .meta-row input {
+        width: 100%;
+        text-align: left;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================================
+   Export Print/PDF Styles (Triggered via JS)
+========================================= */
+.pdf-export-mode,
+.pdf-export-mode * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.pdf-export-mode {
+    background: transparent !important;
+}
+
+.pdf-export-mode .invoice-wrapper {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #1a1a1a !important;
+    padding: 40px !important;
+    /* fixed width prevents layout squishing on mobile causing overlap */
+    width: 800px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+
+/* Force dark text for readability on white bg */
+.pdf-export-mode,
+.pdf-export-mode .invoice-wrapper * {
+    color: #1a1a1a !important;
+}
+
+/* Except inputs when being overridden */
+.pdf-export-mode .editable-input {
+    color: #1a1a1a !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    /* ensure input fills available space in the un-squished layout */
+}
+
+.pdf-export-mode th {
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.pdf-export-mode td,
+.pdf-export-mode .summary-row.tax-row {
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.pdf-export-mode .summary-wrapper,
+.pdf-export-mode .invoice-meta {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    width: 380px !important;
+}
+
+/* Force override mobile styles during export so PDF remains desktop layout */
+.pdf-export-mode .invoice-header {
+    flex-direction: row !important;
+    gap: 3rem !important;
+}
+
+.pdf-export-mode .items-section {
+    overflow-x: visible !important;
+    border: none !important;
+}
+
+.pdf-export-mode table {
+    min-width: 100% !important;
+}
+
+.pdf-export-mode .client-details {
+    width: 50% !important;
+}
+
+.pdf-export-mode th.col-price,
+.pdf-export-mode td.col-price {
+    display: table-cell !important;
+}
+
+.pdf-export-mode .summary-section {
+    justify-content: flex-end !important;
+}
+
+.pdf-export-mode .bottom-section {
+    flex-direction: row !important;
+}
+
+.pdf-export-mode textarea.editable-input {
+    resize: none;
+    overflow: hidden;
+}
+
+.pdf-export-mode #company-name {
+    color: #3b82f6 !important;
+}
+
+.pdf-export-mode .grand-total span:last-child {
+    color: #3b82f6 !important;
+}
+
+.pdf-export-mode .summary-wrapper,
+.pdf-export-mode .invoice-meta {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.pdf-export-mode .action-col,
+.pdf-export-mode #download-btn,
+.pdf-export-mode #print-btn,
+.pdf-export-mode .app-background {
+    display: none !important;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        display: block !important;
+        align-items: flex-start !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .container {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .app-header,
+    .app-background {
+        display: none !important;
+    }
+
+    .invoice-wrapper {
+        width: 210mm !important;
+        /* Strict A4 width */
+        max-height: 297mm !important;
+        /* Strict A4 height */
+        margin: 0 auto !important;
+        padding: 10mm 15mm !important;
+        /* Tighter professional internal margins */
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: white !important;
+        overflow: hidden !important;
+        /* Force crop if highly over-filled */
+    }
+
+    /* Compress Spacing */
+    .invoice-header,
+    .client-details {
+        margin-bottom: 1.5rem !important;
+    }
+
+    .bottom-section {
+        margin-top: 1.5rem !important;
+    }
+
+    .notes-input {
+        height: 100px !important;
+    }
+
+    /* Compress Typos & Table to fit more rows */
+    .invoice-wrapper * {
+        font-size: 0.93rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .editable-input {
+        margin-bottom: 0 !important;
+        padding: 0.3rem !important;
+    }
+
+    td,
+    th {
+        padding: 0.4rem 0.5rem !important;
+    }
+
+    #company-name {
+        font-size: 1.5rem !important;
+    }
+
+    .grand-total span:last-child {
+        font-size: 1.5rem !important;
+    }
+
+    /* Prevent tables and sections from tearing across awkward page-breaks */
+    tr,
+    .summary-section,
+    .invoice-header {
+        page-break-inside: avoid;
+    }
+}
+
+.pdf-export-mode .section-title {
+    color: #64748b !important;
+}
+
+/* =========================================
+   Header Controls & Themes
+========================================= */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.theme-picker {
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 0.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.theme-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s;
+    padding: 0;
+}
+
+.theme-btn:hover {
+    transform: scale(1.2);
+}
+
+.theme-btn.active-theme {
+    border-color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================
+   Logo Upload
+========================================= */
+.logo-upload-wrapper {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.logo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    border: 1px dashed var(--card-border);
+}
+
+.logo-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary);
+}
+
+.logo-preview-container {
+    position: relative;
+    max-width: 200px;
+    max-height: 100px;
+}
+
+#logo-preview {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.delete-logo-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.delete-logo-btn:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.pdf-export-mode .delete-logo-btn {
+    display: none !important;
+    /* Hide remove btn in PDF */
+}
+
+.pdf-export-mode .logo-btn {
+    display: none !important;
+    /* Hide upload label in PDF */
+}
+
+
+/* =========================================
+   Bottom Section
+========================================= */
+.bottom-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    gap: 2rem;
+}
+
+.summary-section {
+    margin-top: 0;
+}
+
+.notes-section {
+    flex: 1;
+    max-width: 450px;
+}
+
+.notes-input {
+    height: 156px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 800px) {
+    .bottom-section {
+        flex-direction: column;
+    }
+
+    .notes-section {
+        max-width: 100%;
+    }
+}

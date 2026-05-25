@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Inventory Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Web App Manifest (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(console.error);
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Animated Abstract Background -->
+    <div class="app-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Login Overlay -->
+    <div id="admin-login-overlay" class="login-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <h2><i class="fa-solid fa-lock" style="color: var(--primary);"></i> Admin Access</h2>
+                <p>Please enter the administrator password</p>
+            </div>
+            <form id="admin-login-form">
+                <input type="password" id="admin-password" class="editable-input login-input" placeholder="Password"
+                    required>
+                <button type="submit" class="primary-btn" style="width: 100%;"><i class="fa-solid fa-unlock"></i> Unlock
+                    Dashboard</button>
+            </form>
+            <a href="index.html" class="secondary-btn" style="margin-top: 1rem; width: 100%; text-align: center;"><i
+                    class="fa-solid fa-arrow-left"></i> Return Home</a>
+            <p id="login-error"
+                style="color: var(--danger); font-size: 0.9rem; text-align: center; margin-top: 1rem; display: none;">
+                Incorrect password. Try again.</p>
+        </div>
+    </div>
+
+    <main class="container admin-container" id="admin-main" style="display: none;">
+        <!-- Header Actions -->
+        <header class="app-header">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h1><i class="fa-solid fa-boxes-stacked"></i> Inventory<span>Admin</span></h1>
+            </a>
+            <div class="header-controls">
+                <a href="index.html" class="secondary-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Invoice
+                </a>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon incoming"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+                <div class="stat-info">
+                    <h3>Total Incoming</h3>
+                    <p id="total-incoming">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon outgoing"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+                <div class="stat-info">
+                    <h3>Total Outgoing</h3>
+                    <p id="total-outgoing">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stock"><i class="fa-solid fa-cubes"></i></div>
+                <div class="stat-info">
+                    <h3>Items in Stock</h3>
+                    <p id="total-stock">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-wrapper">
+            <!-- Add Product Section -->
+            <div class="add-inventory-section">
+                <h2 class="section-title">Add Incoming Stock</h2>
+                <form id="add-stock-form" class="stock-form">
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="product-name" class="editable-input" placeholder="e.g. Premium Widget"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="product-qty" class="editable-input" placeholder="0" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Default Price (₹)</label>
+                        <input type="number" id="product-price" class="editable-input" placeholder="0.00" min="0"
+                            step="0.01" required>
+                    </div>
+                    <button type="submit" class="primary-btn"><i class="fa-solid fa-plus"></i> Add Stock</button>
+                    <button type="button" id="clear-data-btn" class="delete-btn-large"
+                        title="Clear all inventory data"><i class="fa-solid fa-trash"></i> Reset All Data</button>
+                </form>
+            </div>
+
+            <!-- Inventory List -->
+            <div class="inventory-list-section">
+                <h2 class="section-title">Current Inventory</h2>
+                <div class="table-responsive">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th class="col-num">Price</th>
+                                <th class="col-num">Incoming</th>
+                                <th class="col-num">Outgoing (Sold)</th>
+                                <th class="col-num">Current Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-body">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transactions-wrapper mt-4">
+            <h2 class="section-title">Recent Outgoing (Invoices Generated)</h2>
+            <div class="table-responsive">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Date</th>
+                            <th>Items Sold</th>
+                            <th>Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-body">
+                        <!-- Injected dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=0.85">
+    <title>NexTech - My Wishlist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar scrolled">
+        <a href="index.html" class="logo"><i class="fa-solid fa-microchip"></i> NexTech</a>
+        <div class="nav-icons">
+            <div id="user-menu" style="display:inline-flex; align-items:center; gap: 1.5rem;"></div>
+            <a href="#" aria-label="Shopping Cart" id="cart-icon" class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Cart Overlay Partial -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header"><h2>Your Cart</h2><i class="fa-solid fa-xmark close-cart" id="close-cart"></i></div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total"><span>Total:</span><span id="total-price">$0.00</span></div>
+                <button class="btn-checkout" onclick="checkout()">Checkout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-container">
+        <div class="page-header" style="justify-content:center; text-align:center;">
+            <h1>My Wishlist</h1>
+        </div>
+        <div class="products-grid" id="products-grid">
+            <!-- Dynamic Injection -->
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const userCheck = store.getCurrentUser();
+        if(!userCheck) window.location.href = 'auth.html';
+        
+        window.renderWishlist = function() {
+            const wishlist = store.getWishlist();
+            const products = store.getProducts();
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            if(wishlist.length === 0) {
+                grid.innerHTML = '<p style="color:var(--text-muted); font-size: 1.2rem; grid-column: 1/-1; text-align:center; margin-top:2rem;">Your wishlist is empty.</p>';
+            } else {
+                wishlist.forEach(id => {
+                    const product = products.find(p => p.id === id);
+                    if(product) {
+                        const productCard = document.createElement('div');
+                        productCard.classList.add('product-card');
+                        productCard.innerHTML = `
+                            <div class="product-img" style="cursor:pointer;" onclick="window.location.href='product.html?id=${product.id}'">
+                                <img src="${product.image}" alt="${product.title}">
+                                <div class="product-actions" style="opacity:1; transform:translateX(0);" onclick="event.stopPropagation()">
+                                    <button class="action-btn liked" onclick="toggleWishlist(${product.id}, event)" aria-label="Remove wishlist"><i class="fa-solid fa-heart"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-category">${product.category}</span>
+                                <h3 class="product-title">${product.title}</h3>
+                                <div class="product-price">$${parseFloat(product.price).toFixed(2)}</div>
+                                <button class="btn-add-cart" onclick="addToCart(${product.id}, 1, event)">
+                                    <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        `;
+                        grid.appendChild(productCard);
+                    }
+                });
+            }
+        }
+        renderWishlist(); // Call immediately
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=0.85">
+    <title>NexTech - Authentication</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+
+    <!-- Simple Navbar -->
+    <header class="navbar scrolled">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-microchip"></i> NexTech
+        </a>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login">Login</button>
+                <button class="auth-tab" id="tab-signup">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <p>Sign in to continue to your account.</p>
+                <div id="login-error" class="error-msg"></div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" required placeholder="admin@test.com or user@test.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required placeholder="admin or user">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%">Login <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="form-signup" class="auth-form">
+                <h2>Create Account</h2>
+                <p>Join NexTech and start exploring.</p>
+                <div id="signup-error" class="error-msg"></div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" required placeholder="Min. 6 characters">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%">Sign Up <i class="fa-solid fa-user-plus"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        const tabLogin = document.getElementById('tab-login');
+        const tabSignup = document.getElementById('tab-signup');
+        const formLogin = document.getElementById('form-login');
+        const formSignup = document.getElementById('form-signup');
+        const loginErr = document.getElementById('login-error');
+        const signupErr = document.getElementById('signup-error');
+
+        // Redirect if already logged in
+        if(store.getCurrentUser()) {
+             window.location.href = 'index.html';
+        }
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabSignup.classList.remove('active');
+            formLogin.classList.add('active');
+            formSignup.classList.remove('active');
+            loginErr.style.display = 'none';
+        });
+
+        tabSignup.addEventListener('click', () => {
+            tabSignup.classList.add('active');
+            tabLogin.classList.remove('active');
+            formSignup.classList.add('active');
+            formLogin.classList.remove('active');
+            signupErr.style.display = 'none';
+        });
+
+        formLogin.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+            const user = store.login(email, pass);
+            if (user) {
+                window.location.href = 'index.html';
+            } else {
+                loginErr.textContent = "Invalid email or password";
+                loginErr.style.display = "block";
+            }
+        });
+
+        formSignup.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const pass = document.getElementById('signup-password').value;
+            
+            if(pass.length < 4) {
+                 signupErr.textContent = "Password too short";
+                 signupErr.style.display = "block";
+                 return;
+            }
+
+            const res = store.signup(name, email, pass);
+            if (res) {
+                window.location.href = 'index.html';
+            } else {
+                signupErr.textContent = "Email already exists";
+                signupErr.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

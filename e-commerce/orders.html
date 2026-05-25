@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=0.85">
+    <title>NexTech - My Orders</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar scrolled">
+        <a href="index.html" class="logo"><i class="fa-solid fa-microchip"></i> NexTech</a>
+        <div class="nav-links">
+            <a href="index.html">Back to Shop</a>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>My Orders</h1>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="orders-tbody">
+                <!-- Data injected via JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        const user = store.getCurrentUser();
+        if(!user) window.location.href = 'auth.html';
+
+        const tbody = document.getElementById('orders-tbody');
+        const orders = store.getUserOrders(user.id);
+        
+        if(orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 3rem;">No orders found. Start shopping!</td></tr>';
+        } else {
+            orders.reverse().forEach(o => {
+                const date = new Date(o.date).toLocaleDateString();
+                const itemsStr = o.items.map(i => `${i.quantity}x ${i.title}`).join('<br>');
+                const statusClass = o.status === 'Pending' ? 'status-pending' : (o.status === 'Shipped' ? 'status-shipped' : 'status-delivered');
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${o.id}</strong></td>
+                        <td>${date}</td>
+                        <td style="color:var(--text-muted);">${itemsStr}</td>
+                        <td style="color:white; font-weight:bold;">$${o.total.toFixed(2)}</td>
+                        <td><span class="status-badge ${statusClass}">${o.status}</span></td>
+                    </tr>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

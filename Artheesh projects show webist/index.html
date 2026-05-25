@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artheesh Projects | Portfolio & Client Work</title>
+    <meta name="description"
+        content="Discover stunning website themes for Business, Portfolio, Admin Dashboards and more. Built with Bootstrap, Tailwind, and React.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="container nav">
+            <div class="logo">
+                <i class="fas fa-layer-group"></i>
+                <span>Artheesh Projects</span>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search Artheesh projects...">
+            </div>
+            <ul class="nav-links">
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero-content">
+                <h1>My projects </h1>
+                <p>Curated collection of high-quality, professional themes for every project.</p>
+                <div class="hero-cta">
+                    <a href="https://ift-tech.netlify.app/" target="_blank" class="btn btn-primary btn-lg">Visit
+                        Our Company <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="marketplace container">
+            <!-- Sidebar / Filter Section -->
+            <aside class="filters" id="filters">
+                <div class="filter-group">
+                    <h3>Project Type</h3>
+                    <div class="filter-options">
+                        <label class="filter-option"><input type="checkbox" value="my-project" class="filter-checkbox"
+                                data-group="projectType"> My Project</label>
+                        <label class="filter-option"><input type="checkbox" value="client-project"
+                                class="filter-checkbox" data-group="projectType"> Client Project</label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Area -->
+            <div class="main-content">
+                <div class="themes-grid" id="themesGrid">
+                    <!-- Themes will be injected here by JS -->
+                </div>
+
+                <div class="pagination" id="pagination">
+                    <button class="pagination-btn disabled" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                    <div class="page-numbers" id="pageNumbers">
+                        <!-- Page numbers injected here -->
+                    </div>
+                    <button class="pagination-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Artheesh Projects</span>
+                </div>
+                <p>The ultimate destination for developers and designers seeking high-performance themes and templates.
+                    Build better, faster.</p>
+                <div class="social-links">
+
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Sales</a></li>
+                    <li><a href="#">Partner Program</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">License Agreement</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Artheesh Projects. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

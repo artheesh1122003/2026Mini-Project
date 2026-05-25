@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200, initial-scale=0.85">
+    <title>NexTech - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar scrolled">
+        <a href="index.html" class="logo"><i class="fa-solid fa-microchip"></i> NexTech</a>
+    </header>
+
+    <div class="page-container">
+        <div class="page-header" style="justify-content:center;">
+            <h1>Checkout</h1>
+        </div>
+        <div style="max-width: 600px; margin: 0 auto; background: var(--surface-color); padding: 3rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <h2 style="margin-bottom: 2rem;">Shipping Details</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="chk-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="chk-address" required>
+                </div>
+                <div class="form-group">
+                    <label>Credit Card Number</label>
+                    <input type="text" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+                </div>
+                <div style="margin-top: 3rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Order Summary</h3>
+                    <div id="checkout-total" style="font-size: 1.8rem; font-weight: bold; color: var(--accent-color); margin-bottom: 2rem;"></div>
+                    <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Place Order <i class="fa-solid fa-check"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        const user = store.getCurrentUser();
+        if(!user) window.location.href = 'auth.html';
+        
+        const cart = store.getCart();
+        if(cart.length === 0) window.location.href = 'index.html';
+
+        let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        document.getElementById('checkout-total').textContent = 'Total: $' + total.toFixed(2);
+        
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const order = {
+                userId: user.id,
+                items: cart,
+                total: total,
+                shipping: {
+                    name: document.getElementById('chk-name').value,
+                    address: document.getElementById('chk-address').value
+                }
+            };
+            store.createOrder(order);
+            window.location.href = 'orders.html';
+        });
+    </script>
+</body>
+</html>
